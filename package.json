@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "jspdf": "^2.5.2",
+    "puppeteer-core": "^25.12.0"
+  }
+}

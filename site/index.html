@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Star Map Generator - Custom Night Sky Poster, Print-Ready PDF &amp; PNG | Skyprint</title>
+<meta name="description" content="Make a custom star map of the night sky for any date and place. Real star positions, add a title and message, pick a theme and size, and download a print-ready PDF or PNG. Free.">
+<link rel="canonical" href="https://SITE_URL/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Skyprint - Star Map Poster Maker">
+<meta property="og:description" content="The night sky on any date, from any place, as a print-ready poster. Free PDF and PNG download.">
+<meta property="og:url" content="https://SITE_URL/">
+<meta property="og:image" content="https://SITE_URL/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<!--GA4-->
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z" fill="#d9b86c"/></svg> Skyprint</a><span class="tag">Star map poster maker</span></div></header>
+<main class="wrap">
+<section class="hero"><h1>Star map generator</h1><p>Pick a date and a place. Get the exact night sky as it looked then, as a poster you can download and print. Real star positions, free PDF and PNG.</p></section>
+<div class="app">
+ <section class="controls" id="controls">
+  <details open><summary>1. When and where</summary>
+   <label>Place<div class="pl"><input id="place" type="text" autocomplete="off" placeholder="Search a city, e.g. Jaipur" aria-label="Place search"><ul id="results" hidden></ul></div></label>
+   <div class="row"><button type="button" id="geo" class="ghost">Use my location</button><span id="placeNote" class="note"></span></div>
+   <div class="row2"><label>Date<input id="date" type="date" min="1800-01-01" max="2200-12-31"></label><label>Time (local)<input id="time" type="time" value="21:00"></label></div>
+   <label>Time zone<select id="tz"></select></label>
+   <div class="row2"><label>Latitude<input id="lat" type="number" step="0.0001" min="-90" max="90"></label><label>Longitude<input id="lon" type="number" step="0.0001" min="-180" max="180"></label></div>
+  </details>
+  <details open><summary>2. Your words</summary>
+   <label>Title<input id="title" type="text" maxlength="48"></label>
+   <label>Message<textarea id="message" rows="3" maxlength="240"></textarea></label>
+   <label class="chk"><input type="checkbox" id="showDate" checked> Date line <input id="dateLine" type="text" maxlength="60"></label>
+   <label class="chk"><input type="checkbox" id="showPlace" checked> Place line <input id="placeLine" type="text" maxlength="70"></label>
+   <label class="chk"><input type="checkbox" id="showCoords" checked> Coordinates <input id="coordLine" type="text" maxlength="50"></label>
+  </details>
+  <details open><summary>3. Look</summary>
+   <div class="label">Theme</div><div id="themes" class="swatches"></div>
+   <label>Lettering<select id="font"></select></label>
+   <div class="checks">
+    <label><input type="checkbox" id="showLines" checked> Constellation lines</label>
+    <label><input type="checkbox" id="showLabels"> Constellation names</label>
+    <label><input type="checkbox" id="showNames"> Star &amp; planet names</label>
+    <label><input type="checkbox" id="showPlanets" checked> Moon &amp; planets</label>
+    <label><input type="checkbox" id="showMW" checked> Milky Way</label>
+    <label><input type="checkbox" id="showRings"> Guide rings</label>
+   </div>
+   <label>Faintest star shown <output id="magOut">6.0</output><input id="magLimit" type="range" min="3.5" max="6" step="0.1" value="6"></label>
+  </details>
+  <details open><summary>4. Size and download</summary>
+   <label>Poster size<select id="size"></select></label>
+   <label>Orientation<select id="orient"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
+   <label class="chk"><input type="checkbox" id="bleed"> Add 0.125 in bleed (for KDP and print shops)</label>
+   <div class="dl"><button type="button" id="dlPdf" class="primary">Download PDF</button><button type="button" id="dlPng" class="primary alt">Download PNG</button></div>
+   <p class="note" id="dlNote"></p>
+   <div class="row"><button type="button" id="copyLink" class="ghost">Copy link to this map</button><a id="wa" class="ghost a" target="_blank" rel="noopener">Share on WhatsApp</a></div>
+  </details>
+ </section>
+ <section class="preview"><div class="stage"><canvas id="cv" width="900" height="1200"></canvas><div id="busy" class="busy" hidden>Rendering...</div></div><p class="note c" id="skyNote"></p></section>
+</div>
+<section class="info">
+ <h2>How the star map is made</h2>
+ <p>Skyprint takes your date, time and place, works out which stars were above that horizon, and draws them in their true positions. Star data comes from the Hipparcos catalogue (about 5,000 stars down to magnitude 6, the limit of a dark sky with the naked eye). Positions are corrected for precession, the slow wobble of Earth's axis, so a map for 1999 and a map for 2026 are both right. The Moon and the five bright planets are placed with standard low-precision orbit formulas.</p>
+ <h2>Questions</h2>
+ <h3>What size should I pick for printing?</h3><p>Pick the size of the frame you plan to use. 8x10, 11x14, 12x16, 16x20, 18x24 and A-series sizes are listed. The PDF page matches the size exactly. Large sizes are rendered at up to 300 DPI, lower on very large posters so your browser can handle them. The note under the download buttons shows the exact resolution.</p>
+ <h3>Can I use these for KDP, Etsy or gifts?</h3><p>Yes. Tick the bleed option for print-on-demand and print shops that need it. The artwork you make from your own date, place and words is yours. The star catalogue data is open (BSD 3-clause via d3-celestial).</p>
+ <h3>How accurate is it?</h3><p>Stars are placed to well under a degree, which is far finer than a poster shows. The Moon and planets are approximate to around a degree, so treat them as decorative accuracy, not for observing. Local time is converted to UTC using the time zone history your browser knows, so pick the time zone that was in force at that place and time.</p>
+ <h3>Is my data stored?</h3><p>No. Everything is drawn in your browser. The place search sends only the search text to Open-Meteo's geocoder. See the <a href="privacy.html">privacy page</a>.</p>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><span>Skyprint. Star data: Hipparcos via <a href="https://github.com/ofrohn/d3-celestial" rel="noopener">d3-celestial</a> (BSD-3). Place search: <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a>.</span> <a href="privacy.html">Privacy</a></div></footer>
+<script src="js/jspdf.umd.min.js"></script>
+<script src="js/skydata.js"></script>
+<script src="js/mwdata.js"></script>
+<script src="js/astro.js"></script>
+<script src="js/render.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
